@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>توكيلي — سوّق مكتبك وأدر قضاياك</title>
+<meta name="description" content="تطبيق توكيلي: سوّق لمكتبك القانوني وأدر قضاياك في مكان واحد — بوستات بالذكاء الاصطناعي، باحث قانوني، وتنظيم كامل للمكتب."/>
+<style>
+  :root{
+    --navy:#0a0e1f;--navy2:#111830;--navy3:#16204a;
+    --gold:#c9a84c;--gold2:#e8c97a;--gold-d:#8a6e2f;
+    --gold-bg:rgba(201,168,76,.08);--gold-br:rgba(201,168,76,.25);
+    --text:#f0f0f0;--tm:#9aa3b5;--td:#4d5a80;
+    --ok:#2ecc71;--silver:#b0bec5;--bronze:#cd7f32;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--navy);color:var(--text);direction:rtl;line-height:1.7;overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:rgba(10,14,31,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--gold-br);z-index:100;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:22px;font-weight:800;color:var(--gold)}
+  .nav-cta{background:var(--gold);color:#000;border:none;padding:9px 22px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.12) 0%,transparent 65%)}
+  .hero-badge{display:inline-block;background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold);font-size:12px;font-weight:700;padding:6px 18px;border-radius:30px;margin-bottom:24px;letter-spacing:.5px}
+  .hero h1{font-size:clamp(28px,6vw,52px);font-weight:900;line-height:1.25;margin-bottom:16px;max-width:780px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{font-size:clamp(15px,2vw,18px);color:var(--tm);max-width:560px;margin:0 auto 36px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .btn-primary{background:var(--gold);color:#000;padding:16px 36px;border-radius:10px;font-size:clamp(17px,2.4vw,20px);font-weight:900;text-decoration:none;transition:transform .2s}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-secondary{background:transparent;color:var(--gold);border:2px solid var(--gold-br);padding:14px 32px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none}
+
+  /* MOCK PHONE */
+  .hero-phone{margin-top:56px;position:relative}
+  .phone-frame{width:min(320px,85vw);background:var(--navy2);border:2px solid var(--gold-br);border-radius:36px;padding:14px 10px 20px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.1);margin:0 auto}
+  .phone-notch{width:80px;height:20px;background:var(--navy);border-radius:0 0 12px 12px;margin:0 auto 10px}
+  .phone-screen{background:var(--navy3);border-radius:24px;overflow:hidden}
+
+  /* SECTIONS */
+  section{padding:80px 24px;max-width:1100px;margin:0 auto}
+  .sec-label{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+  .sec-title{font-size:clamp(22px,4vw,36px);font-weight:800;margin-bottom:14px;line-height:1.3}
+  .sec-sub{color:var(--tm);font-size:15px;max-width:560px}
+  .divider{width:100%;height:1px;background:linear-gradient(to left,transparent,var(--gold-br),transparent);margin:0 auto}
+
+  /* FEATURES GRID */
+  .feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+  .feat-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:28px;transition:border-color .3s,transform .3s}
+  .feat-card:hover{border-color:var(--gold-br);transform:translateY(-4px)}
+  .feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+  .feat-gold{background:rgba(201,168,76,.12)}
+  .feat-silver{background:rgba(176,190,197,.1)}
+  .feat-bronze{background:rgba(205,127,50,.1)}
+  .feat-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+  .feat-card p{font-size:13px;color:var(--tm);line-height:1.6}
+
+  /* CATALOG / SCREENSHOTS */
+  .catalog{padding:80px 24px}
+  .catalog-inner{max-width:1100px;margin:0 auto}
+  .catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+  .catalog-item{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden}
+  .catalog-screen{background:var(--navy3);padding:20px 16px}
+  .catalog-caption{padding:20px}
+  .catalog-caption h3{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:6px}
+  .catalog-caption p{font-size:13px;color:var(--tm)}
+
+  /* PRICING */
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:48px}
+  .price-card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:28px;position:relative}
+  .price-card.featured{border-color:var(--gold);background:linear-gradient(160deg,var(--navy2),var(--navy3))}
+  .price-badge{position:absolute;top:-12px;right:20px;background:var(--gold);color:#000;font-size:11px;font-weight:800;padding:4px 14px;border-radius:20px}
+  .price-name{font-size:14px;color:var(--tm);margin-bottom:4px}
+  .price-amount{font-size:36px;font-weight:900;color:var(--text)}
+  .price-amount span{font-size:14px;color:var(--tm);font-weight:500}
+  .price-period{font-size:12px;color:var(--td);margin-bottom:20px}
+  .price-feature{display:flex;gap:8px;font-size:13px;color:var(--tm);margin:8px 0;align-items:flex-start}
+  .price-feature svg{width:14px;height:14px;fill:var(--ok);flex-shrink:0;margin-top:3px}
+  .price-btn{width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:20px;border:none;text-decoration:none;display:block;text-align:center}
+
+  /* CTA SECTION */
+  .cta-section{padding:80px 24px;text-align:center}
+  .cta-box{max-width:680px;margin:0 auto;background:linear-gradient(135deg,rgba(201,168,76,.12),rgba(201,168,76,.04));border:1px solid var(--gold-br);border-radius:24px;padding:56px 32px}
+  .cta-box h2{font-size:clamp(26px,4.5vw,38px);font-weight:900;margin-bottom:14px}
+  .cta-box p{color:var(--tm);margin-bottom:32px;font-size:clamp(16px,2.2vw,19px);font-weight:600;line-height:1.8}
+
+  /* FOOTER */
+  footer{border-top:1px solid rgba(255,255,255,.06);padding:40px 24px;text-align:center;color:var(--td);font-size:13px}
+  footer strong{color:var(--gold)}
+
+  /* MOCK UI COMPONENTS (SVG-based screens) */
+  .mock-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--navy2);border-bottom:1px solid rgba(201,168,76,.15);margin-bottom:12px;border-radius:8px 8px 0 0}
+  .mock-header .logo{font-size:13px;font-weight:800}
+  .mock-hero-banner{background:linear-gradient(135deg,#8a6e2f,#c9a84c);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .mock-hero-banner .icon{font-size:24px}
+  .mock-hero-banner .text h4{font-size:13px;font-weight:800;color:#000;margin-bottom:2px}
+  .mock-hero-banner .text p{font-size:10px;color:rgba(0,0,0,.7)}
+  .mock-btn-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}
+  .mock-btn{background:var(--navy);border:1px solid;border-radius:10px;padding:10px 6px;text-align:center;font-size:10px;font-weight:700}
+  .mock-btn.gold{border-color:var(--gold);color:var(--gold)}
+  .mock-btn.silver{border-color:var(--silver);color:var(--silver)}
+  .mock-btn.bronze{border-color:var(--bronze);color:var(--bronze)}
+  .mock-case{background:var(--navy);border:1px solid rgba(255,255,255,.07);border-right:3px solid var(--ok);border-radius:10px;padding:12px;margin-bottom:8px}
+  .mock-case h4{font-size:11px;font-weight:700;margin-bottom:4px}
+  .mock-case p{font-size:10px;color:var(--tm)}
+  .mock-badge{display:inline-block;font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700}
+  .mock-badge.active{background:rgba(46,204,113,.1);color:var(--ok);border:1px solid rgba(46,204,113,.25)}
+  .mock-chat-bubble{background:var(--navy2);border:1px solid var(--gold-br);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:10px;color:var(--tm);line-height:1.6}
+  .mock-chat-bubble.user{background:var(--gold-bg);color:var(--gold)}
+  .mock-post-preview{background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px;margin-bottom:8px}
+  .mock-post-preview .post-img{height:80px;background:linear-gradient(135deg,var(--navy3),var(--navy2));border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;border:1px solid var(--gold-br)}
+  .mock-post-preview p{font-size:10px;color:var(--tm);line-height:1.6}
+  .mock-finance-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:10px}
+  .mock-finance-row .val{font-weight:700}
+  .mock-finance-row .paid{color:var(--ok)}
+  .mock-finance-row .due{color:#e74c3c}
+  .mock-nav{display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid rgba(201,168,76,.15);margin-top:12px}
+  .mock-nav-item{font-size:9px;text-align:center;color:var(--td)}
+  .mock-nav-item.active{color:var(--gold)}
+
+  @media(max-width:640px){
+    .hero-btns{flex-direction:column;align-items:center}
+    .btn-primary,.btn-secondary{width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">⚖️ توكيلي</div>
+  <a href="https://marwanahmed32.github.io/saas/" class="nav-cta">ابدأ مجانًا ←</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 متاح الآن لمحامين مصر</div>
+  <h1>سوّق لمكتبك القانوني<br/><span>وأدر قضاياك</span> في مكان واحد</h1>
+  <p>بوستات سوشيال ميديا بالذكاء الاصطناعي، باحث قانوني ذكي، وتنظيم كامل للمكتب — مصمم خصيصًا للمحامي المصري.</p>
+  <div class="hero-btns">
+    <a href="https://marwanahmed32.github.io/saas/" class="btn-primary">ابدأ تجربتك المجانية 14 يوم</a>
+    <a href="#catalog" class="btn-secondary">شاهد الميزات ↓</a>
+  </div>
+
+  <!-- MOCK PHONE -->
+  <div class="hero-phone">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" style="padding:10px">
+        <div class="mock-header">
+          <div>
+            <div style="font-size:9px;color:var(--gold-d)">سوّق مكتبك ونظّم قضاياك</div>
+            <div class="logo" style="font-size:14px">توكيلي</div>
+          </div>
+          <div style="font-size:18px">☰</div>
+        </div>
+        <div class="mock-hero-banner">
+          <div class="icon">⚡</div>
+          <div class="text">
+            <h4>ابنِ حضورك القانوني أونلاين</h4>
+            <p>محتوى احترافي يجذب موكلين جدد</p>
+          </div>
+        </div>
+        <div class="mock-btn-row">
+          <div class="mock-btn gold">📢 البوست</div>
+          <div class="mock-btn silver">🌐 الموقع</div>
+          <div class="mock-btn bronze">⚖️ الباحث</div>
+        </div>
+        <div class="mock-btn-row">
+          <div class="mock-btn" style="border-color:rgba(255,255,255,.1);color:var(--tm)">+ قضية</div>
+          <div class="mock-btn" style="border-color:rgba(255,255,255,.1);color:var(--tm)">+ جلسة</div>
+          <div class="mock-btn" style="border-color:rgba(255,255,255,.1);color:var(--tm)">📊 ملخص</div>
+        </div>
+        <div style="font-size:9px;color:var(--td);margin:6px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:1px">جلسة قادمة</div>
+        <div class="mock-case">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <h4>محمد سالم ضد أحمد علي (مدعى عليه)</h4>
+            <span class="mock-badge active">نشطة</span>
+          </div>
+          <p>⚖️ مدني · 🏛 جنوب الجيزة · باقي 3 أيام ⚠️</p>
+        </div>
+        <div class="mock-nav">
+          <div class="mock-nav-item active">🏠 الرئيسية</div>
+          <div class="mock-nav-item">📢 سوّق</div>
+          <div class="mock-nav-item">⚖️ القضايا</div>
+          <div class="mock-nav-item">📅 الجلسات</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="max-width:1100px;margin:0 auto"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="sec-label">ما يميز توكيلي</div>
+  <div class="sec-title">كل ما يحتاجه مكتبك القانوني</div>
+  <p class="sec-sub">مش مجرد أجندة قضايا — منصة متكاملة للتسويق والإدارة في آنٍ واحد.</p>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon feat-gold">📢</div>
+      <h3>تسويق ذكي بالذكاء الاصطناعي</h3>
+      <p>بوستات سوشيال ميديا احترافية مع صور تصميمية جاهزة، ومقالات قانونية لموقعك — كلها بضغطة واحدة.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-silver">🌐</div>
+      <h3>موقعك الشخصي الاحترافي</h3>
+      <p>صفحة تعريفية احترافية لمكتبك تعكس خبرتك وتخصصاتك، مع رابط واتساب مباشر للموكلين الجدد.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-bronze">⚖️</div>
+      <h3>الباحث القانوني الذكي</h3>
+      <p>اسأله عن صياغة مذكرات، مواعيد الاستئناف، دفوع مناسبة، أو تلخيص موقف قانوني — متاح في الباقة الاحترافية.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-gold">📋</div>
+      <h3>إدارة القضايا والجلسات</h3>
+      <p>سجّل قضاياك بالموكل والخصم وصفة كل منهم، مع Checklist تلقائي بعد كل جلسة وتنبيهات بمواعيد قانونية مهمة.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-silver">💰</div>
+      <h3>متابعة الأتعاب والمالية</h3>
+      <p>تتبع المحصّل والمتبقي لكل قضية، سجّل الدفعات، وشاهد تقارير مالية واضحة لمكتبك.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-bronze">📲</div>
+      <h3>واتساب بضغطة واحدة</h3>
+      <p>أرسل تنبيهات الجلسات لعملائك أو ذكّر نفسك بمواعيد المحكمة مباشرة من داخل التطبيق.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider" style="max-width:1100px;margin:0 auto"></div>
+
+<!-- CATALOG / MOCK SCREENSHOTS -->
+<div class="catalog" id="catalog">
+  <div class="catalog-inner">
+    <div class="sec-label">معرض الميزات</div>
+    <div class="sec-title">شاهد التطبيق في العمل</div>
+    <p class="sec-sub">لقطات حقيقية من داخل توكيلي — واجهة مصممة خصيصًا للمحامي المصري.</p>
+
+    <div class="catalog-grid">
+
+      <!-- Screen 1: Marketing Post -->
+      <div class="catalog-item">
+        <div class="catalog-screen">
+          <div class="mock-header"><span style="color:var(--gold);font-weight:800">📢 سوّق لمكتبك</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px">
+            <select style="flex:1;background:var(--navy);border:1px solid rgba(255,255,255,.1);color:var(--text);padding:8px;border-radius:8px;font-size:11px;direction:rtl"><option>ميراث</option></select>
+            <select style="flex:1;background:var(--navy);border:1px solid rgba(255,255,255,.1);color:var(--text);padding:8px;border-radius:8px;font-size:11px;direction:rtl"><option>فيسبوك</option></select>
+          </div>
+          <div style="background:var(--gold);color:#000;text-align:center;padding:11px;border-radius:10px;font-size:12px;font-weight:800;margin-bottom:12px">✨ توليد المنشور + الصورة</div>
+          <div class="mock-post-preview">
+            <div class="mock-post-img" style="height:70px;background:linear-gradient(135deg,#0d1321,#1c2740);border-radius:8px;border:1px solid var(--gold-br);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:8px">
+              <div style="font-size:20px">⚖️</div>
+              <div style="font-size:9px;color:var(--gold);font-weight:700">حقوق الورثة في قضايا الميراث</div>
+            </div>
+            <p>هل تعلم أن الوارث له حق طلب قسمة التركة في أي وقت؟ 🔑 المادة ٨٣٤ مدني تكفل لك هذا الحق... #ميراث #قانون_مصري</p>
+          </div>
+          <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;text-align:center;font-size:11px;color:var(--tm)">📋 نسخ المنشور</div>
+        </div>
+        <div class="catalog-caption">
+          <h3>توليد بوست سوشيال ميديا</h3>
+          <p>منشور احترافي مع صورة تصميمية جاهزة للنشر على فيسبوك وانستجرام في ثواني.</p>
+        </div>
+      </div>
+
+      <!-- Screen 2: Cases -->
+      <div class="catalog-item">
+        <div class="catalog-screen">
+          <div class="mock-header"><span style="color:var(--gold);font-weight:800">⚖️ القضايا</span><span style="font-size:11px;color:var(--gold)">+ قضية جديدة</span></div>
+          <div class="mock-case" style="border-right-color:var(--ok)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <div style="font-size:11px;font-weight:700">سالم رشاد (مدعي) ضد شركة النور (مدعى عليه)</div>
+              <span class="mock-badge active">نشطة</span>
+            </div>
+            <div style="font-size:10px;color:var(--tm)">⚖️ تجاري · 🏛 القاهرة الاقتصادية · 📅 5 مارس</div>
+            <div style="margin-top:6px;display:flex;justify-content:space-between;font-size:10px">
+              <span style="color:var(--gold)">الأتعاب: 15,000 ج</span>
+              <span style="color:#e74c3c">متبقي: 8,000 ج</span>
+            </div>
+          </div>
+          <div class="mock-case" style="border-right-color:#f39c12">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <div style="font-size:11px;font-weight:700">فاطمة كمال (مدعية) ضد هاني عبد الله</div>
+              <span class="mock-badge" style="background:rgba(243,156,18,.1);color:#f39c12;border:1px solid rgba(243,156,18,.25)">معلقة</span>
+            </div>
+            <div style="font-size:10px;color:var(--tm)">⚖️ أحوال شخصية · 🏛 الجيزة الابتدائية</div>
+          </div>
+          <div class="mock-case" style="border-right-color:var(--ok)">
+            <div style="font-size:11px;font-weight:700;margin-bottom:4px">محمود ناصر (طاعن) ضد وزارة المالية</div>
+            <div style="font-size:10px;color:var(--tm)">⚖️ إداري · 🏛 مجلس الدولة · ✅ محصّل بالكامل</div>
+          </div>
+        </div>
+        <div class="catalog-caption">
+          <h3>إدارة القضايا بالموكل والخصم</h3>
+          <p>سجّل كل قضية بالموكل وصفته والخصم وصفته، مع متابعة الأتعاب والجلسات.</p>
+        </div>
+      </div>
+
+      <!-- Screen 3: AI Assistant -->
+      <div class="catalog-item">
+        <div class="catalog-screen">
+          <div class="mock-header"><span style="color:var(--bronze);font-weight:800">⚖️ الباحث القانوني الذكي</span></div>
+          <div style="font-size:10px;color:var(--gold);margin-bottom:10px;text-align:left">رصيدك المتبقي هذا الأسبوع: 18 سؤال</div>
+          <div class="mock-chat-bubble user">ما ميعاد استئناف الحكم في قضايا الجنح؟</div>
+          <div class="mock-chat-bubble">
+            ميعاد الاستئناف في الجنح هو <strong style="color:var(--gold)">٣ أيام</strong> من تاريخ صدور الحكم وفقًا للمادة ٤٠٦ إجراءات جنائية، مع ملاحظة أن الميعاد يبدأ من اليوم التالي لصدور الحكم...
+          </div>
+          <div class="mock-chat-bubble user">اعمل لي مذكرة دفاع في دعوى إخلاء</div>
+          <div style="background:var(--gold-bg);border:1px solid var(--gold-br);border-radius:10px;padding:10px;font-size:10px;color:var(--tm)">⏳ جاري التفكير...</div>
+          <div style="display:flex;gap:6px;margin-top:10px">
+            <input style="flex:1;background:var(--navy);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px;font-size:10px;color:var(--text)" placeholder="اكتب سؤالك القانوني..."/>
+            <div style="background:var(--gold);color:#000;padding:8px 12px;border-radius:8px;font-size:11px;font-weight:800">إرسال</div>
+          </div>
+        </div>
+        <div class="catalog-caption">
+          <h3>الباحث القانوني الذكي</h3>
+          <p>اسأله أي سؤال قانوني: مذكرات، مواعيد، دفوع — متاح في الباقة الاحترافية والمتقدمة.</p>
+        </div>
+      </div>
+
+      <!-- Screen 4: Finance -->
+      <div class="catalog-item">
+        <div class="catalog-screen">
+          <div class="mock-header"><span style="color:var(--gold);font-weight:800">💰 المالية</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+            <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-size:18px;font-weight:800;color:var(--gold)">45,000</div>
+              <div style="font-size:9px;color:var(--tm)">إجمالي الأتعاب</div>
+            </div>
+            <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center">
+              <div style="font-size:18px;font-weight:800;color:var(--ok)">28,500</div>
+              <div style="font-size:9px;color:var(--tm)">المحصّل</div>
+            </div>
+          </div>
+          <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px">
+            <div class="mock-finance-row">
+              <span>قضية سالم رشاد</span>
+              <span class="val paid">+7,000 ج ✓</span>
+            </div>
+            <div class="mock-finance-row">
+              <span>قضية فاطمة كمال</span>
+              <span class="val due">8,000 ج ●</span>
+            </div>
+            <div class="mock-finance-row">
+              <span>قضية محمود ناصر</span>
+              <span class="val paid">+12,000 ج ✓</span>
+            </div>
+          </div>
+          <div style="background:rgba(46,204,113,.08);border:1px solid rgba(46,204,113,.2);border-radius:8px;padding:8px;text-align:center;font-size:11px;color:var(--ok);margin-top:10px">+ تسجيل دفعة جديدة</div>
+        </div>
+        <div class="catalog-caption">
+          <h3>إدارة الأتعاب والمالية</h3>
+          <p>تتبع المحصّل والمتبقي لكل قضية، وسجّل الدفعات بضغطة واحدة.</p>
+        </div>
+      </div>
+
+      <!-- Screen 5: Website Builder -->
+      <div class="catalog-item">
+        <div class="catalog-screen">
+          <div class="mock-header"><span style="color:var(--silver);font-weight:800">🌐 موقعي الشخصي</span></div>
+          <div style="background:linear-gradient(135deg,#0d1321,#141c2e);border-radius:12px;padding:16px;border:1px solid rgba(201,168,76,.2)">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <div style="width:40px;height:40px;background:var(--gold-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px">⚖️</div>
+              <div>
+                <div style="font-size:12px;font-weight:800;color:var(--text)">أ. محمد أحمد السيد</div>
+                <div style="font-size:10px;color:var(--tm)">مستشار قانوني — خبرة 15 سنة</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">
+              <span style="background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold);font-size:9px;padding:3px 8px;border-radius:12px">ميراث</span>
+              <span style="background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold);font-size:9px;padding:3px 8px;border-radius:12px">مدني</span>
+              <span style="background:var(--gold-bg);border:1px solid var(--gold-br);color:var(--gold);font-size:9px;padding:3px 8px;border-radius:12px">تجاري</span>
+            </div>
+            <div style="background:var(--gold);color:#000;text-align:center;padding:9px;border-radius:8px;font-size:11px;font-weight:800">📲 تواصل عبر واتساب</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+            <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;font-size:9px;color:var(--tm)">🤖 مقال AI: نصائح الميراث</div>
+            <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:8px;font-size:9px;color:var(--tm)">🤖 مقال AI: قضايا التعويض</div>
+          </div>
+        </div>
+        <div class="catalog-caption">
+          <h3>موقعك القانوني الشخصي</h3>
+          <p>صفحة احترافية تعرض خبرتك وتخصصاتك، مع مقالات AI ورابط واتساب مباشر للموكلين.</p>
+        </div>
+      </div>
+
+      <!-- Screen 6: Plans -->
+      <div class="catalog-item">
+        <div class="catalog-screen">
+          <div class="mock-header"><span style="color:var(--gold);font-weight:800">💎 باقات التسويق والإدارة</span></div>
+          <div style="font-size:10px;color:var(--tm);margin-bottom:10px">كل باقة أساسها رصيد تسويقي — وإدارة القضايا مكسب إضافي.</div>
+          <div style="background:var(--navy);border:2px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:8px;position:relative">
+            <div style="position:absolute;top:-9px;right:12px;background:var(--gold);color:#000;font-size:9px;font-weight:800;padding:3px 10px;border-radius:10px">أقصى قيمة</div>
+            <div style="font-size:13px;font-weight:800;color:var(--gold)">المتقدمة</div>
+            <div style="font-size:22px;font-weight:900;margin:4px 0">999 <span style="font-size:11px;color:var(--tm);font-weight:500">جنيه/شهريًا</span></div>
+            <div style="font-size:10px;color:var(--tm)">✓ 15 بوست/مقال أسبوعيًا</div>
+            <div style="font-size:10px;color:var(--tm)">✓ باحث قانوني: 40 سؤال/أسبوع</div>
+            <div style="font-size:10px;color:var(--tm)">✓ دعم فني بأولوية</div>
+          </div>
+          <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px;margin-bottom:8px">
+            <div style="font-size:12px;font-weight:700">الاحترافية — 599 جنيه/شهريًا</div>
+            <div style="font-size:10px;color:var(--tm)">✓ 8 استخدامات أسبوعيًا + باحث قانوني</div>
+          </div>
+          <div style="background:var(--navy);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px">
+            <div style="font-size:12px;font-weight:700">الأساسية — 299 جنيه/شهريًا</div>
+            <div style="font-size:10px;color:var(--tm)">✓ 4 استخدامات تسويقية أسبوعيًا</div>
+          </div>
+        </div>
+        <div class="catalog-caption">
+          <h3>باقات مرنة بقيمة حقيقية</h3>
+          <p>3 باقات مدفوعة + 14 يوم تجربة مجانية كاملة — بدون بطاقة بنكية مسبقًا.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="divider" style="max-width:1100px;margin:0 auto"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="sec-label">الأسعار</div>
+  <div class="sec-title">باقة تناسب كل محامٍ</div>
+  <p class="sec-sub">ابدأ بـ 14 يوم مجانًا — لا بطاقة بنكية مطلوبة.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-name">للبداية</div>
+      <div class="price-amount">مجانًا</div>
+      <div class="price-period">14 يوم تجربة كاملة</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>3 استخدامات تسويقية</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>سؤال واحد للباحث القانوني</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>إدارة قضايا وجلسات بلا حدود</div>
+      <a href="https://marwanahmed32.github.io/saas/" class="price-btn" style="background:var(--bg4);color:var(--text);border:1px solid rgba(255,255,255,.1)">ابدأ مجانًا</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">للمحامي المستقل</div>
+      <div class="price-amount">299 <span>جنيه</span></div>
+      <div class="price-period">شهريًا</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>4 بوستات/مقالات أسبوعيًا</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>صورة تصميمية مع كل بوست</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>إدارة كاملة للمكتب</div>
+      <a href="https://marwanahmed32.github.io/saas/" class="price-btn" style="background:var(--navy3);color:var(--gold);border:1px solid var(--gold-br)">اشترك الآن</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">الأكثر طلبًا</div>
+      <div class="price-name">الأكثر توازنًا</div>
+      <div class="price-amount">599 <span>جنيه</span></div>
+      <div class="price-period">شهريًا</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>8 استخدامات تسويقية أسبوعيًا</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>باحث قانوني ذكي (20 سؤال/أسبوع)</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>كل مميزات الإدارة</div>
+      <a href="https://marwanahmed32.github.io/saas/" class="price-btn" style="background:var(--gold);color:#000">اشترك الآن</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">أقصى قيمة</div>
+      <div class="price-amount">999 <span>جنيه</span></div>
+      <div class="price-period">شهريًا</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>15 استخدام أسبوعيًا — عمليًا بلا حدود</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>باحث قانوني (40 سؤال/أسبوع)</div>
+      <div class="price-feature"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>دعم فني بأولوية مباشرة</div>
+      <a href="https://marwanahmed32.github.io/saas/" class="price-btn" style="background:var(--navy3);color:var(--gold);border:1px solid var(--gold-br)">اشترك الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-box">
+    <div style="font-size:36px;margin-bottom:16px">⚖️</div>
+    <h2>ابدأ تنظيم مكتبك وتسويقه اليوم</h2>
+    <p>14 يوم تجربة مجانية — لا بطاقة بنكية مطلوبة. جرّب كل الميزات واشترك لما تكون مقتنع.</p>
+    <a href="https://marwanahmed32.github.io/saas/" class="btn-primary" style="display:inline-block">ابدأ تجربتك المجانية ←</a>
+    <div style="font-size:15px;font-weight:700;color:var(--td);margin-top:16px">للاستفسار والاشتراك: واتساب 01066400606</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:12px">
+    <strong>⚖️ توكيلي</strong> — تطبيق التسويق القانوني وإدارة المكتب للمحامين المصريين
+  </div>
+  <div>© 2026 توكيلي — صُنع بـ ❤️ في مصر</div>
+</footer>
+
+</body>
+</html>
